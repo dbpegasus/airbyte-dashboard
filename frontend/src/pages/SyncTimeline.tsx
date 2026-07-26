@@ -45,19 +45,19 @@ function SyncTimeline() {
         <div className="metadata-grid">
           <div className="metadata-item">
             <label>Sync ID</label>
-            <value>{data.metadata.sync_id}</value>
+            <span>{data.metadata.sync_id}</span>
           </div>
           <div className="metadata-item">
             <label>Job ID</label>
-            <value>{data.metadata.job_id}</value>
+            <span>{data.metadata.job_id}</span>
           </div>
           <div className="metadata-item">
             <label>Attempt ID</label>
-            <value>{data.metadata.attempt_id}</value>
+            <span>{data.metadata.attempt_id}</span>
           </div>
           <div className="metadata-item">
             <label>Status</label>
-            <value className={`status ${data.metadata.status}`}>{data.metadata.status}</value>
+            <span className={`status ${data.metadata.status}`}>{data.metadata.status}</span>
           </div>
         </div>
       </section>
@@ -137,15 +137,15 @@ function SyncTimeline() {
         <div className="cost-grid">
           <div className="cost-item">
             <label>CPU Seconds</label>
-            <value>{data.cost.cpu_seconds.toFixed(2)}</value>
+            <span>{data.cost.cpu_seconds.toFixed(2)}</span>
           </div>
           <div className="cost-item">
             <label>Memory GB-Hours</label>
-            <value>{data.cost.memory_gb_hours.toFixed(2)}</value>
+            <span>{data.cost.memory_gb_hours.toFixed(2)}</span>
           </div>
           <div className="cost-item estimated">
             <label>Estimated Cost</label>
-            <value>${data.cost.estimated_cost_usd.toFixed(3)}</value>
+            <span>${data.cost.estimated_cost_usd.toFixed(3)}</span>
           </div>
         </div>
       </section>
