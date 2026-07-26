@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: airbyte-dashboard-config
+  namespace: airbyte-dashboard
+data:
+  # Update this with your Airbyte API URL
+  airbyte_api_url: "http://airbyte-server-svc.airbyte:8001/api/v1"

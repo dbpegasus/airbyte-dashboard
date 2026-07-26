@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: airbyte-dashboard
+  namespace: airbyte-dashboard
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    cert-manager.io/cluster-issuer: letsencrypt-prod  # Optional: for HTTPS
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: airbyte-dashboard.example.com  # Update with your domain
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: airbyte-dashboard-frontend
+            port:
+              number: 80
+  # tls:  # Uncomment for HTTPS
+  # - hosts:
+  #   - airbyte-dashboard.example.com
+  #   secretName: airbyte-dashboard-tls

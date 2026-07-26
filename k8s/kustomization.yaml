@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: airbyte-dashboard
+
+resources:
+  - namespace.yaml
+  - rbac.yaml
+  - configmap.yaml
+  - backend/deployment.yaml
+  - frontend/deployment.yaml
+  # - ingress.yaml  # Uncomment if using Ingress
+
+commonLabels:
+  app.kubernetes.io/name: airbyte-dashboard
+  app.kubernetes.io/version: "1.0.0"
