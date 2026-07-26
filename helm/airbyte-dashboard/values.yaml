@@ -1,0 +1,101 @@
+nameOverride: ""
+fullnameOverride: ""
+
+# Namespace
+namespace: airbyte-dashboard
+
+# Airbyte Configuration
+airbyte:
+  apiUrl: "http://airbyte-server-svc.airbyte:8001/api/v1"
+
+# Backend Configuration
+backend:
+  image:
+    repository: airbyte-dashboard-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+
+  replicaCount: 2
+
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "200m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+  service:
+    type: ClusterIP
+    port: 8001
+
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: 8001
+    initialDelaySeconds: 30
+    periodSeconds: 10
+
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: 8001
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+# Frontend Configuration
+frontend:
+  image:
+    repository: airbyte-dashboard-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+
+  replicaCount: 2
+
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "200m"
+
+  service:
+    type: LoadBalancer
+    port: 80
+
+  livenessProbe:
+    httpGet:
+      path: /
+      port: 80
+    initialDelaySeconds: 30
+    periodSeconds: 10
+
+  readinessProbe:
+    httpGet:
+      path: /
+      port: 80
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+# RBAC Configuration
+rbac:
+  create: true
+  serviceAccountName: airbyte-dashboard
+
+# Ingress Configuration
+ingress:
+  enabled: false
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: airbyte-dashboard.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  # - secretName: airbyte-dashboard-tls
+  #   hosts:
+  #     - airbyte-dashboard.example.com
